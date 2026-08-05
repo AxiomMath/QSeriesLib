@@ -76,7 +76,7 @@ theorem isClosed_polyhedralCone
     [OrderClosedTopology R] [IsTopologicalSemiring R]
     {n ι : Type*} [Fintype n] (L : ι → n → R) :
     IsClosed (polyhedralCone L) := by
-  simp_rw [polyhedralCone, Set.setOf_forall]
+  simp_rw [polyhedralCone, Set.ofPred_forall]
   exact isClosed_iInter fun i ↦ isClosed_Ici.preimage <| by fun_prop
 
 theorem isOpen_posSpace
@@ -84,7 +84,7 @@ theorem isOpen_posSpace
     [OrderTopology R] [IsTopologicalSemiring R]
     {n ι : Type*} [Fintype n] [Finite ι] (L : ι → n → R) (I : Set ι) :
     IsOpen (posSpace L I) := by
-  simp_rw [posSpace, Set.setOf_forall]
+  simp_rw [posSpace, Set.ofPred_forall]
   exact isOpen_iInter_of_finite fun i ↦ isOpen_iInter_of_finite fun _ ↦
     (isOpen_Ioi' _).preimage <| by fun_prop
 

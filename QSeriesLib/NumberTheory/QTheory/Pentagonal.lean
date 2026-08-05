@@ -7,7 +7,7 @@ import QSeriesLib.NumberTheory.QTheory.StrongNonarchimedean
 public import QSeriesLib.RingTheory.PowerSeries.DiscreteTopology
 import QSeriesLib.RingTheory.PowerSeries.Evaluation
 public import Mathlib.Algebra.Ring.NegOnePow
-public import Mathlib.Combinatorics.Enumerative.Pentagonal
+public import Mathlib.Combinatorics.Enumerative.Pentagonal.Basic
 import Mathlib.RingTheory.MvPowerSeries.LinearTopology
 import Std.Tactic.BVDecide.Normalize.Prop
 

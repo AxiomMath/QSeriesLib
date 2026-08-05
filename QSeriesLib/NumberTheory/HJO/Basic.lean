@@ -221,7 +221,7 @@ theorem iInter_support_multiplicand_subset_cone
       · simpa using hG
     simp [cone']
   rintro n hn
-  simp_rw [Set.mem_iInter, support_multiplicand, Set.mem_setOf] at hn
+  simp_rw [Set.mem_iInter, support_multiplicand, Set.mem_ofPred] at hn
   have h0n : 0 ≤ n := by
     have h0g : 0 ∉ G := by subst hG; simp
     simp_rw [Pi.le_def, Subtype.forall, Pi.zero_apply]

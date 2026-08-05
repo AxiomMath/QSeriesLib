@@ -99,7 +99,7 @@ theorem ofList (L : List ℕ) :
   induction L with
   | nil => simp
   | cons d L ih =>
-    simp only [List.mem_cons, Set.setOf_or, Set.setOf_eq_eq_singleton, List.foldr_cons,
+    simp only [List.mem_cons, Set.ofPred_or, Set.ofPred_eq_eq_singleton, List.foldr_cons,
       AddSubmonoid.closure_union, reduceList_cons]
     rw [Nat.gcd_comm]
     exact ih.next d

@@ -64,6 +64,7 @@ theorem tendsto_prodMap_cofinite_cofinite {α β : Type*}
     Tendsto (Prod.map m n) cofinite cofinite := by
   simpa [← coprod_cofinite, Nat.cofinite_eq_atTop] using hm.prodMap_coprod hn
 
+set_option backward.isDefEq.respectTransparency false in
 @[grind =] theorem comp_subtypeVal_iff {α β : Type*} [Preorder β] {n : α → β} {s : Set α} :
     Unbounded (n ∘ Subtype.val (p := s)) ↔ ∀ y, {x | x ∈ s ∧ ¬y ≤ n x}.Finite := by
   rw [Unbounded, ← tendsto_map'_iff, tendsto_atTop]

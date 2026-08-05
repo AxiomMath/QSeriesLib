@@ -15,7 +15,7 @@ theorem sym2_add (s t : Multiset α) :
   induction t using Multiset.induction with
   | empty => simp
   | cons a t ih =>
-    simp [sym2_cons, ih]
+    simp [sym2_cons, ih, Function.comp_def]
     simp [add_assoc, add_comm, add_left_comm, Sym2.eq_swap]
 
 end Multiset

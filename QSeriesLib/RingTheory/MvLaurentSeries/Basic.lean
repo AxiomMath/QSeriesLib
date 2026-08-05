@@ -173,7 +173,7 @@ theorem map_le_iff {σ τ : Type*} {f : σ → τ} (hf : Function.Injective f) :
 
 @[simp] theorem map_apply_eq_zero_of
     {σ τ : Type*} (f : σ → τ) (p : SumOrder σ) (i : τ) (hi : i ∉ Set.range f) :
-    map f p i = 0 := Finsupp.mapDomain_notin_range _ _ hi
+    map f p i = 0 := Finsupp.mapDomain_of_notMem_range _ _ hi
 
 @[simp] theorem range_map {σ τ : Type*} (f : σ → τ) :
     Set.range (map f) = {p | p.support ⊆ Set.range f} := by
@@ -181,7 +181,7 @@ theorem map_le_iff {σ τ : Type*} {f : σ → τ} (hf : Function.Injective f) :
   constructor
   · rintro ⟨p, rfl⟩ i hi
     by_contra! h
-    exact Finsupp.mem_support_iff.mp hi <| Finsupp.mapDomain_notin_range _ _ h
+    exact Finsupp.mem_support_iff.mp hi <| Finsupp.mapDomain_of_notMem_range _ _ h
   · suffices Finsupp.supported ℤ ℤ (Set.range f) ≤ (map f).range.toIntSubmodule from @this p
     rw [Finsupp.supported_eq_span_single, Submodule.span_le]
     rintro - ⟨_, ⟨i, rfl⟩, rfl⟩
@@ -596,7 +596,7 @@ theorem hasBasis_uniformity_nat [Ring R] :
 instance [Ring R] : CompleteSpace (MvLaurentSeries σ R) where
   complete {a} ha := by
     obtain ⟨ha1, ha2⟩ := by rwa [hasBasis_uniformity.cauchy_iff] at ha
-    simp only [Set.mem_setOf_eq, forall_const] at ha2
+    simp only [Set.mem_ofPred_eq, forall_const] at ha2
     choose s hsa hs using ha2
     have key (i) := a.nonempty_of_mem (hsa i)
     choose f hf using key
@@ -719,7 +719,7 @@ theorem mapVar_injective {R σ τ : Type*} [Semiring R] (f : σ ↪ τ) :
 @[simp] theorem coeff_mapVar_eq_zero_of
     {R σ τ : Type*} [Semiring R] (f : σ ↪ τ) (p : MvLaurentSeries σ R)
     {i : SumOrder τ} (hi : ¬(i.support : Set τ) ⊆ Set.range f) :
-    (mapVar R f p).coeff i = 0 := HahnSeries.embDomain_notin_range (by simpa using hi)
+    (mapVar R f p).coeff i = 0 := HahnSeries.embDomain_of_notMem_range (by simpa using hi)
 
 @[simp] theorem mapVar_monomial {R σ τ : Type*} [Semiring R] (f : σ ↪ τ) (i : SumOrder σ) (r : R) :
     (monomial i r).mapVar R f = monomial (i.map f) r := HahnSeries.embDomain_single
@@ -736,7 +736,7 @@ theorem mapVar_injective {R σ τ : Type*} [Semiring R] (f : σ ↪ τ) :
   · obtain ⟨i, rfl⟩ := hi
     simp [(SumOrder.map_injective f.injective).eq_iff, mem_support_iff]
   · simp_rw [(Set.image_subset_range _ _).mt hi]
-    simp only [SumOrder.range_map, Set.mem_setOf_eq] at hi
+    simp only [SumOrder.range_map, Set.mem_ofPred_eq] at hi
     simp [hi]
 
 @[fun_prop] theorem mapVar_continuous {R σ τ : Type*} [Ring R] (f : σ ↪ τ) :

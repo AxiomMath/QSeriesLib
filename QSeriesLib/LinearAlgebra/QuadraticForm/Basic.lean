@@ -430,7 +430,7 @@ theorem posDef_smul_iff
     [Preorder R] [PosSMulStrictMono R N] [PosSMulReflectLT R N]
     {c : R} (hc : 0 < c) (Q : QuadraticMap R M N) :
     (c • Q).PosDef ↔ Q.PosDef := by
-  simp_rw [PosDef, smul_apply, smul_pos_iff_of_pos_left hc]
+  simp_rw [PosDef, _root_.smul_apply, smul_pos_iff_of_pos_left hc]
 
 theorem PosDef.of_smul_pos
     [Preorder R] [PosSMulStrictMono R N] [PosSMulReflectLT R N]

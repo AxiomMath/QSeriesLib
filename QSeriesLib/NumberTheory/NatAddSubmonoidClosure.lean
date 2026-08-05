@@ -35,7 +35,7 @@ theorem memClosure_iff {L : List ℕ} {g : ℕ} :
   induction L generalizing g with
   | nil => simp [memClosure]
   | cons h L ih =>
-    simp only [memClosure, List.mem_cons, Set.setOf_or, Set.setOf_eq_eq_singleton]
+    simp only [memClosure, List.mem_cons, Set.ofPred_or, Set.ofPred_eq_eq_singleton]
     simp [ih, mem_closure_insert_iff]
 
 theorem mem_closure_finset_nat_iff {d : Finset ℕ} {g : ℕ} :

@@ -36,7 +36,7 @@ noncomputable def ofPowerSeries (f : MvPowerSeries σ R) : MvLaurentSeries σ R 
       refine .subset (Set.finite_Icc 0 (equivFunOnFinite.symm n : σ →₀ ℤ) |>.image SumOrder.of)
         fun i hi ↦ Equiv.image_eq_preimage_symm _ _ ▸ ?_
       simp only [Function.mem_support, ne_eq, ite_eq_right_iff, Classical.not_imp,
-        Set.mem_setOf_eq] at hi
+        Set.mem_ofPred_eq] at hi
       simpa [hi.1.1, Finsupp.le_def, ← hi.2, ← SumOrder.degree_symm_of, degree_eq_sum] using
         fun j ↦ Finset.single_le_sum (fun _ _ ↦ hi.1.1 _) (by simp)
 
@@ -85,6 +85,7 @@ theorem ofPowerSeries_one : ofPowerSeries (1 : MvPowerSeries σ R) = 1 := by
   · simp [h0n]
     grind
 
+set_option backward.isDefEq.respectTransparency false in
 theorem ofPowerSeries_mul (f g : MvPowerSeries σ R) :
     ofPowerSeries (f * g) = ofPowerSeries f * ofPowerSeries g := by
   classical

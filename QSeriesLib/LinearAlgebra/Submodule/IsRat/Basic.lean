@@ -68,7 +68,7 @@ theorem iInter₂ {ι : Sort*} {κ : ι → Sort*} {U : (i : ι) → κ i → Se
 theorem forall₂ {ι : Sort*} {κ : ι → Sort*} {U : (i : ι) → κ i → (n → S) → Prop}
     (hU : ∀ i k, {x | U i k x}.IsRat R) :
     {x | ∀ i k, U i k x}.IsRat R := by
-  simpa [setOf_forall] using iInter₂ hU
+  simpa [ofPred_forall] using iInter₂ hU
 
 theorem sInter (UU : Set (Set (n → S))) (hU : ∀ U ∈ UU, U.IsRat R) : (sInter UU).IsRat R :=
   sInter_eq_iInter (s := UU) ▸ .iInter fun U ↦ hU _ U.2
@@ -89,7 +89,7 @@ theorem eq_span_image_preimage {F K : Type*} [Field F] [Field K] [Algebra F K]
 theorem of_matrix_set {m : Type*}
     (M : Matrix m n R) (s : Set m) :
     {x | ∀ i ∈ s, (M.map (algebraMap R S) *ᵥ x) i = 0}.IsRat R := by
-  simp_rw [setOf_forall]
+  simp_rw [ofPred_forall]
   exact .iInter fun i ↦ .iInter fun hi ↦ dotProduct (M i)
 
 theorem of_apply (i : n) : {x : n → S | x i = 0}.IsRat R := by
@@ -98,7 +98,7 @@ theorem of_apply (i : n) : {x : n → S | x i = 0}.IsRat R := by
   simp
 
 theorem of_apply_set (s : Set n) : {x : n → S | ∀ i ∈ s, x i = 0}.IsRat R := by
-  simp_rw [setOf_forall]
+  simp_rw [ofPred_forall]
   exact .iInter fun i ↦ .iInter fun _ ↦ of_apply i
 
 end Set.IsRat

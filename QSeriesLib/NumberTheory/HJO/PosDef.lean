@@ -95,7 +95,7 @@ def qConsec (k : ℕ) : QuadraticForm ℤ (Fin k → ℤ) :=
         fun i ↦ (Pi.single i.castSucc 1 - Pi.single i.succ 1)) := by
     ext x
     rw [QuadraticMap.comp_apply, toQuadraticForm_diagonal_eq_sum,
-      Fin.sum_univ_succ, Fin.sum_univ_succ, QuadraticMap.smul_apply, qConsec_succ_apply,
+      Fin.sum_univ_succ, Fin.sum_univ_succ, _root_.smul_apply, qConsec_succ_apply,
       smul_sub, two_smul]
     nth_rw 1 [Fin.sum_univ_succ, Fin.sum_univ_castSucc]
     simp [mulVec_eq_sum, Pi.single_apply, mul_sub, sub_sq, sum_add_distrib, sum_sub_distrib,
