@@ -1,0 +1,5 @@
+[codespell]
+count = true
+ignore-words-list = hsa,intEval,nd,hge,te,hax
+
+# vim: ft=toml

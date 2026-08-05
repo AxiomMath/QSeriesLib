@@ -1,0 +1,25 @@
+[
+  ["defsWithUnderscore", "tacticGcd_tac"],
+  ["defsWithUnderscore", "Fin.reduce_tail"],
+  ["defsWithUnderscore", "Finsupp.instDecidableEq_qSeriesLib"],
+  ["defsWithUnderscore", "Finsupp.instDecidableLE_qSeriesLib"],
+  ["defsWithUnderscore", "HJO.reduce_U"],
+  ["defsWithUnderscore", "HJO.reduce_extend_gaps_finspan_pair"],
+  ["defsWithUnderscore", "HJO.reduce_qMatrix"],
+  [
+    "defsWithUnderscore",
+    "Nat.instDecidablePredMemAddSubmonoidClosureCoeFinset_qSeriesLib"
+  ],
+  ["defsWithUnderscore", "Padic.instCommSemiring_qSeriesLib"],
+  ["defsWithUnderscore", "Padic.instSemiring_qSeriesLib"],
+  ["defsWithUnderscore", "NumericalSemigroup.ThreeOne.reduce_ofGaps"],
+  ["defsWithUnderscore", "NumericalSemigroup.ThreeOne.reduce_toGaps"],
+  ["defsWithUnderscore", "Parser.Attr.reduceNatFin_proc"],
+  [
+    "defsWithUnderscore",
+    "PowerSeries.DiscreteTopology.instUniformSpace_qSeriesLib"
+  ],
+  ["defsWithUnderscore", "HJO.SumToSum.ThreeOne.reduce_bound"],
+  ["defsWithUnderscore", "HJO.SumToSum.ThreeOne.reduce_reindex"],
+  ["defsWithUnderscore", "HJO.SumToSum.ThreeOne.tacticRhs_tac₃₁"]
+]
