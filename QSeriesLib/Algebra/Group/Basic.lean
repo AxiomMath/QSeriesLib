@@ -15,7 +15,7 @@ theorem AddCommGroup.toAddMonoid_injective (α : Type*)
   have h2 := @sub_eq_add_neg _ i₂.toSubNegMonoid
   have h3 := @natCast_zsmul _ i₂.toSubNegMonoid
   have h4 := @neg_zsmul _ i₂.toSubtractionMonoid
-  obtain @⟨@⟨@⟨a, ⟨n⟩, ⟨s⟩, _, z⟩⟩⟩ := i₂
+  obtain @⟨@⟨@⟨a, ⟨n⟩, ⟨s⟩, ⟨z⟩, _⟩⟩⟩ := i₂
   obtain rfl : i₁.toAddMonoid = a := ih
   obtain rfl : (-·) = n := funext fun x ↦ neg_unique (add_neg_cancel x) (h1 x)
   obtain rfl : (· - ·) = s := funext₂ fun x y ↦ sub_eq_add_neg x y ▸ (h2 x y).symm

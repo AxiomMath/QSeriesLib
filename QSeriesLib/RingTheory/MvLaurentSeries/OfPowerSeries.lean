@@ -106,7 +106,7 @@ theorem ofPowerSeries_mul (f g : MvPowerSeries σ R) :
       cases j with | ih j =>
       simp only [AddEquiv.toEquiv_eq_coe, intNat_natInt, Finset.mem_map_equiv, Equiv.prodCongr_symm,
         Equiv.prodCongr_apply, AddEquiv.coe_toEquiv_symm, Prod.map_apply, AddEquiv.symm_apply_apply,
-        Finset.mem_image, Finset.mem_antidiagonal, Prod.exists, Prod.mk.injEq]
+        Finset.mem_image, Finset.HasAntidiagonal.mem_antidiagonal, Prod.exists, Prod.mk.injEq]
       refine ⟨i.intNat _, j.intNat _, ?_⟩
       simp_all [coeff_ofPowerSeries, ← MvPowerSeries.coeff_apply, ← map_add, ← intNat_add]
     · simp +contextual [eq_comm (b := n), eq_comm (a := natInt _ _), SumOrder.of.surjective.forall,

@@ -341,7 +341,7 @@ theorem coeff_one [Zero R] [One R] {m : SumOrder σ} : (1 : MvLaurentSeries σ R
   all_goals rfl
 
 theorem coeff_mul [NonUnitalNonAssocSemiring R] {f g : MvLaurentSeries σ R} {m : SumOrder σ} :
-    (f * g).coeff m = ∑ ij ∈ Finset.addAntidiagonal f.isPWO_support g.isPWO_support m,
+    (f * g).coeff m = ∑ ij ∈ Finset.antidiagonal f.isPWO_support g.isPWO_support m,
       f.coeff ij.fst * g.coeff ij.snd := rfl
 
 /-- The add monoid homomorphism that extracts the coefficient of `m`. -/

@@ -46,7 +46,7 @@ theorem trunc_trunc_of_le' {n m} (f : R⟦X⟧) (hnm : n ≤ m := by rfl) :
   split_ifs with h
   · rw [coeff_mul, coeff_mul, sum_congr rfl]
     intro _ hab
-    have ha := lt_of_le_of_lt (antidiagonal.fst_le hab) h
+    have ha := lt_of_le_of_lt (HasAntidiagonal.antidiagonal.fst_le hab) h
     rw [coeff_coe, coeff_trunc, if_pos ha]
   · rfl
 
@@ -57,7 +57,7 @@ theorem trunc_trunc_of_le' {n m} (f : R⟦X⟧) (hnm : n ≤ m := by rfl) :
   split_ifs with h
   · rw [coeff_mul, coeff_mul, sum_congr rfl]
     intro _ hab
-    have ha := lt_of_le_of_lt (antidiagonal.snd_le hab) h
+    have ha := lt_of_le_of_lt (HasAntidiagonal.antidiagonal.snd_le hab) h
     rw [coeff_coe, coeff_trunc, if_pos ha]
   · rfl
 

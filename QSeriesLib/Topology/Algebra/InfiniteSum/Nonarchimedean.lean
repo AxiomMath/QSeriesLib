@@ -116,8 +116,8 @@ theorem HasSum.mul_antidiagonal
     [AddCommMonoid ι] [HasAntidiagonal ι]
     {f g : ι → R} {x y : R} (hf : HasSum f x) (hg : HasSum g y) :
     HasSum (fun k ↦ ∑ p ∈ antidiagonal k, f p.1 * g p.2) (x * y) :=
-  .sigma (Finset.sigmaAntidiagonalEquivProd.hasSum_iff.mpr (hf.mul_of_nonarchimedean' hg)) fun _ ↦
-    Finset.hasSum _ _
+  .sigma (HasAntidiagonal.sigmaAntidiagonalEquivProd.hasSum_iff.mpr
+    (hf.mul_of_nonarchimedean' hg)) fun _ ↦ Finset.hasSum _ _
 
 variable {A R : Type*} [AddCommMonoid A] [HasAntidiagonal A]
   [Ring R] [UniformSpace R] [IsUniformAddGroup R] [NonarchimedeanRing R] [T0Space R]

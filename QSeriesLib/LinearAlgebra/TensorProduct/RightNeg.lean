@@ -59,9 +59,10 @@ scoped instance addCommGroup' : AddCommGroup (M ⊗[R] N) where
     change rightNeg R M N x + LinearMap.id (R := R) x = 0
     rw [← rightIntSMul_neg_one, ← rightIntSMul_one, ← LinearMap.add_apply, ← rightIntSMul_add,
       neg_add_cancel, rightIntSMul_zero, LinearMap.zero_apply]
-  zsmul_zero' x := by simp
-  zsmul_succ' _ _ := by simp
-  zsmul_neg' n x := by simp [Int.negSucc_eq, -neg_add_rev, -rightIntSMul_add]; rfl
+  zsmul_zero' x := show rightIntSMul _ _ _ _ _ = 0 by simp
+  zsmul_succ' _ _ := show rightIntSMul _ _ _ _ _ = rightIntSMul _ _ _ _ _ + _ by simp
+  zsmul_neg' n x := show rightIntSMul _ _ _ _ _ = -rightIntSMul _ _ _ _ _ by
+    simp [Int.negSucc_eq, -neg_add_rev, -rightIntSMul_add]; rfl
 
 end RightNeg
 
