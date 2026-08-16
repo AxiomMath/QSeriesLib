@@ -118,9 +118,9 @@ theorem map_sum_of_decEq [DecidableEq ι] {s : Finset ι} {f : ι → M} :
   | empty => simp
   | cons i s his ih =>
     simp_rw +contextual [sum_cons, map_add', ih, sym2_cons, sum_filter, sum_disjUnion, sum_map,
-      sum_cons, Sym2.mkEmbedding_apply, Sym2.mk_isDiag_iff, not_true, if_false, zero_add,
+      sum_cons, Sym2.mkEmbedding_apply, Sym2.mk_isDiag_iff, not_true, ite_false, zero_add,
       Sym2.map_mk, polarSym2'_mk, ← polarBilin'_apply_apply, _root_.map_sum,
-      polarBilin'_apply_apply, show ∀ x ∈ s, i ≠ x by grind, not_false_eq_true, if_true]
+      polarBilin'_apply_apply, show ∀ x ∈ s, i ≠ x by grind, not_false_eq_true, ite_true]
     abel
 
 theorem map_sum'' {s : Finset ι} {f : ι → M} :

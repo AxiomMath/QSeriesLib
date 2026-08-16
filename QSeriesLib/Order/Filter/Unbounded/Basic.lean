@@ -145,8 +145,9 @@ theorem natAbs_add_const_sq_add (m : ℤ) :
 theorem int_triangular : Unbounded fun m : ℤ ↦ (m * (m - 1) / 2).toNat := by
   have key₁ (n : ℕ) : (↑n * (↑n - 1) / 2 : ℤ).toNat = n * (n - 1) / 2 := by grind
   have key₂ (n : ℕ) : (-↑n * (-↑n - 1) / 2 : ℤ).toNat = n * (n + 1) / 2 := by
-    rw [show (_ * _) = n * (n + 1) by ring]
-    grind
+    refine Nat.cast_injective (R := ℤ) ?_
+    rw [Int.toNat_eq_max, show (_ * _ : ℤ) = n * (n + 1) by ring, max_eq_left (by grind)]
+    simp
   simp_rw [int_domain_def, key₁, key₂]
   exact ⟨choose_two', triangular⟩
 

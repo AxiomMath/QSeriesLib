@@ -283,9 +283,9 @@ theorem tsum_ite_le_eq_tsum_comp_add {G : Type*} [AddCommMonoid G] [TopologicalS
   have hsup : Function.support (fun r ↦ if n ≤ r then g r else 0) ⊆ Set.range (· + n) := by
     intro r hr
     rw [Function.mem_support] at hr
-    exact ⟨r - n, Nat.sub_add_cancel (by_contra fun hc ↦ hr (if_neg hc))⟩
+    exact ⟨r - n, Nat.sub_add_cancel (by_contra fun hc ↦ hr (ite_eq_right hc))⟩
   rw [← Function.Injective.tsum_eq hinj hsup]
-  exact tsum_congr fun k ↦ if_pos (Nat.le_add_left n k)
+  exact tsum_congr fun k ↦ ite_eq_left (Nat.le_add_left n k)
 
 /-- Key identity from the infinite q-binomial theorem with `z = a·q^{2n+1}`:
 `a^n q^{n²} / (aq)_∞ = ∑_{r≥n} a^r q^{r²} / ((q)_{r-n} (aq)_{r+n})`.
@@ -313,11 +313,11 @@ theorem qBailey_gammaIdentity [UniformSpace R] [IsUniformAddGroup R] [CompleteSp
       (tendsto_qPochhammerInf_shift_one (a := z) (q := q) hq)
   -- Reindex `HasSum f (a^n q^{n²} bInv((aq)_∞))` via `k ↦ k + n` into the if-then-else form.
   have hinj : Function.Injective fun k : ℕ ↦ k + n := fun _ _ h ↦ Nat.add_right_cancel h
-  rw [← hinj.hasSum_iff fun x hx ↦ if_neg fun h ↦ hx ⟨x - n, Nat.sub_add_cancel h⟩]
+  rw [← hinj.hasSum_iff fun x hx ↦ ite_eq_right fun h ↦ hx ⟨x - n, Nat.sub_add_cancel h⟩]
   have hscaled := (hkey ▸ hsumm.hasSum).mul_left (a ^ n * q ^ (n ^ 2) * bInv (a * q)_∞)
   rw [mul_one] at hscaled
   refine hscaled.congr_fun fun k ↦ ?_
-  simp only [Function.comp_apply, if_pos (Nat.le_add_left n k), Nat.add_sub_cancel]
+  simp only [Function.comp_apply, ite_eq_left (Nat.le_add_left n k), Nat.add_sub_cancel]
   rw [hz_def, hshift (k + n + n)]
   ring_nf
   congr 2

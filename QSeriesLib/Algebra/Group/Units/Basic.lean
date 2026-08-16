@@ -22,11 +22,11 @@ variable (α) in
 @[simp]
 theorem bInv_one : bInv (1 : α) = 1 := by simp [bInv]
 
-theorem bInv_eq_one_of_not_isUnit (hx : ¬IsUnit x) : bInv x = 1 := dif_neg hx
+theorem bInv_eq_one_of_not_isUnit (hx : ¬IsUnit x) : bInv x = 1 := dite_eq_right hx
 
 namespace IsUnit
 
-theorem bInv_eq_inv_unit (hx : IsUnit x) : bInv x = ↑hx.unit⁻¹ := dif_pos hx
+theorem bInv_eq_inv_unit (hx : IsUnit x) : bInv x = ↑hx.unit⁻¹ := dite_eq_left hx
 
 -- temporary measure for API building
 attribute [local simp] bInv_eq_inv_unit bInv_eq_one_of_not_isUnit

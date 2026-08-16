@@ -93,7 +93,7 @@ theorem α₁_mul_qChoose_eq_of_ne_zero {q : R} (hqu : IsUnit q) {n r : ℕ} (hr
   trans (-1) ^ (2 * n + r) * qChoose q (2 * n) (n - r) *
     (↑(hqu.unit ^ (r.choose 2 : ℤ)) + ↑(hqu.unit ^ ((r + 1).choose 2 : ℤ)))
   · simp_rw [zpow_natCast, Units.val_pow_eq_pow_val, hqu.unit_spec]
-    rw [pow_add, pow_mul, neg_one_pow_two, α₁, if_neg (by grind), choose_succ_two]
+    rw [pow_add, pow_mul, neg_one_pow_two, α₁, ite_eq_right (by grind), choose_succ_two]
     ring
   have h₁ : ((r + 1).choose 2 : ℤ) = (n + 1).choose 2 - (n * (n - r) :) + (n - r).choose 2 := by
     rw [sub_add_eq_add_sub, ← cast_add, choose_succ_two_add_choose_two_of_ge (by grind)]
@@ -143,7 +143,7 @@ theorem isBaileyPair_α₁_β {q : R} (hpu : ∀ k, IsUnit (q; q)_(k)) :
   · simp [β, α₁]
   simp_rw [one_mul, mul_assoc, bInv_qPochhammer_mul_bInv_qPochhammer (hpu _)]
   simp +contextual only [show ∀ r ∈ range (n + 1), n - r + (n + r) = 2 * n by grind]
-  simp_rw [← mul_assoc, ← sum_mul, sum_α₁_mul_qChoose_eq_zero q hn, zero_mul, β, if_neg hn]
+  simp_rw [← mul_assoc, ← sum_mul, sum_α₁_mul_qChoose_eq_zero q hn, zero_mul, β, ite_eq_right hn]
 
 theorem isBaileyPair_αt₁_βt {q : R} (hpu : ∀ k, IsUnit (q; q)_(k)) :
     IsBaileyPair 1 q (αt₁ q) (βt q) := qBaileyLemma_limit 1 q (α₁ q) β (αt₁ q) (βt q)
@@ -153,7 +153,7 @@ theorem eventually_αt₁_eq {R : Type*} [Ring R] (q : R) :
     αt₁ q =ᶠ[atTop] fun n ↦ (-1) ^ n * (q ^ (n ^ 2 + n.choose 2) * (1 + q ^ n)) := by
   rw [EventuallyEq, eventually_atTop]
   refine ⟨1, fun n hn ↦ ?_⟩
-  simp_rw [αt₁, α₁, if_neg (by grind : n ≠ 0), pow_add, ← mul_assoc,
+  simp_rw [αt₁, α₁, ite_eq_right (by grind : n ≠ 0), pow_add, ← mul_assoc,
     ((Commute.neg_one_right q).pow_pow _ _).eq]
 
 theorem tendsto_αt₁_zero
@@ -228,7 +228,7 @@ theorem isBaileyPair_α₂_β {q : R} (hpu : ∀ k, IsUnit (q; q)_(k)) :
   simp_rw [mul_assoc, h₁, ← mul_assoc _ _ (1 - q), bInv_qPochhammer_mul_bInv_qPochhammer (hpu _)]
   simp +contextual only [show ∀ r ∈ range (n + 1), n - r + (n + r + 1) = 2 * n + 1 by grind]
   simp_rw [← mul_assoc, mul_right_comm, ← sum_mul, sum_α₂_mul_one_sub_mul_qChoose_eq_zero q hn,
-    zero_mul, β, if_neg hn]
+    zero_mul, β, ite_eq_right hn]
 
 theorem isBaileyPair_αt₂_βt {q : R} (hpu : ∀ k, IsUnit (q; q)_(k)) :
     IsBaileyPair q q (αt₂ q) (βt q) := qBaileyLemma_limit q q (α₂ q) β (αt₂ q) (βt q)
@@ -271,7 +271,7 @@ theorem first_rogers_ramanujan_hasSum_strong {q : R} (hq : IsTopologicallyNilpot
     unfold αt₁ α₁
     obtain rfl | hn := eq_or_ne n 0
     · simp [abPow]
-    simp_rw [if_neg hn, abPow_nat, abPow_neg_nat, Int.natAbs_neg, Int.natAbs_natCast]
+    simp_rw [ite_eq_right hn, abPow_nat, abPow_neg_nat, Int.natAbs_neg, Int.natAbs_natCast]
     trans (-1) ^ n * q ^ (2 * n ^ 2 + n.choose 2) + (-1) ^ n * q ^ (2 * n ^ 2 + n.choose 2 + n)
     · ring
     simp_rw [h₄]

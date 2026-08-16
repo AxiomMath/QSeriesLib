@@ -475,7 +475,7 @@ theorem coe_valInt [Zero R] {f : MvLaurentSeries σ R} (hf : f ≠ 0) :
 
 theorem val_le_degree [Zero R] {f : MvLaurentSeries σ R} {x : SumOrder σ}
     (hfx : f.coeff x ≠ 0) : f.val ≤ x.degree := by
-  rw [val, dif_neg (by grind), WithBot.coe_le_coe]
+  rw [val, dite_eq_right (by grind), WithBot.coe_le_coe]
   exact Set.IsWF.min_le _ _ (by grind)
 
 theorem valInt_le_degree [Zero R] {f : MvLaurentSeries σ R} {x : SumOrder σ}

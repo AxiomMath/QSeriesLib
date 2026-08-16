@@ -142,7 +142,7 @@ def indexEquiv (k : ℕ) : Fin (3 * k) ≃ Fin k × Fin 3 where
     ext
     dsimp [partition, invPartition]
     by_cases h1 : i < k + 1
-    · simp_rw [show i.divNat = 0 by ext; simp [h1], dif_pos h1]
+    · simp_rw [show i.divNat = 0 by ext; simp [h1], dite_eq_left h1]
       simp
     by_cases h2 : i < 2 * (k + 1)
     · rw [show i.divNat = 1 by ext; simp [Nat.div_eq_iff]; omega]

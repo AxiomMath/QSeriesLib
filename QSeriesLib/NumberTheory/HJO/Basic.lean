@@ -76,9 +76,9 @@ theorem Q'_eq_of_bijective {G : Finset ℕ} {α : Type*} [Fintype α]
 section extend
 variable {G : Finset ℕ} {n : G → ℤ} {i : ℕ}
 
-theorem extend_subtype (n : G → ℤ) (i : G) : n i = extend n i := .symm <| dif_pos i.2
-theorem extend_of_mem (h : i ∈ G) : extend n i = n ⟨i, h⟩ := dif_pos h
-@[simp] theorem extend_of_not_mem (h : i ∉ G) : extend n i = 0 := dif_neg h
+theorem extend_subtype (n : G → ℤ) (i : G) : n i = extend n i := .symm <| dite_eq_left i.2
+theorem extend_of_mem (h : i ∈ G) : extend n i = n ⟨i, h⟩ := dite_eq_left h
+@[simp] theorem extend_of_not_mem (h : i ∉ G) : extend n i = 0 := dite_eq_right h
 
 theorem extend_gaps_zero {s : NumericalSemigroup} {n : s.gaps → ℤ} : extend n 0 = 0 :=
   extend_of_not_mem (by simp)
@@ -88,9 +88,9 @@ end extend
 section extendNat
 variable {G : Finset ℕ} {n : G → ℕ} {i : ℕ}
 
-theorem extendNat_subtype (n : G → ℕ) (i : G) : n i = extendNat n i := .symm <| dif_pos i.2
-theorem extendNat_of_mem (h : i ∈ G) : extendNat n i = n ⟨i, h⟩ := dif_pos h
-@[simp] theorem extendNat_of_not_mem (h : i ∉ G) : extendNat n i = 0 := dif_neg h
+theorem extendNat_subtype (n : G → ℕ) (i : G) : n i = extendNat n i := .symm <| dite_eq_left i.2
+theorem extendNat_of_mem (h : i ∈ G) : extendNat n i = n ⟨i, h⟩ := dite_eq_left h
+@[simp] theorem extendNat_of_not_mem (h : i ∉ G) : extendNat n i = 0 := dite_eq_right h
 
 theorem extendNat_gaps_zero {s : NumericalSemigroup} {n : s.gaps → ℕ} : extendNat n 0 = 0 :=
   extendNat_of_not_mem (by simp)

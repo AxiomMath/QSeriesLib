@@ -20,13 +20,13 @@ section extendedQChoose
 variable {R : Type*} [CommSemiring R] {q : R}
 
 theorem extendedQChoose_natCast (n r : ℕ) :
-    extendedQChoose q n r = qChoose q n r := if_pos (by simp)
+    extendedQChoose q n r = qChoose q n r := ite_eq_left (by simp)
 
 @[simp] theorem extendedQChoose_of_nonneg {n r : ℤ} (hn : 0 ≤ n) (hr : 0 ≤ r) :
-    extendedQChoose q n r = qChoose q n.toNat r.toNat := if_pos (by grind)
+    extendedQChoose q n r = qChoose q n.toNat r.toNat := ite_eq_left (by grind)
 
 @[simp] theorem extendedQChoose_of_neg_left {n r : ℤ} (hnr : n < 0 ∨ r < 0) :
-    extendedQChoose q n r = 0 := if_neg (by grind)
+    extendedQChoose q n r = 0 := ite_eq_right (by grind)
 
 theorem extendedQChoose_X_eq_zero_iff {n r : ℤ} {R : Type*} [CommSemiring R] [Nontrivial R] :
     extendedQChoose (X : R[X]) n r = 0 ↔ (n < 0 ∨ r < 0 ∨ n < r) := by
@@ -134,7 +134,7 @@ noncomputable def lhsReparam (k : ℕ) (r : Fin k → ℕ) (n : Fin (2 * k) → 
 theorem lhsTerm_eq_lhsTermInner (k : ℕ) (r : Fin k → ℕ) (n : Fin (2 * k) → ℕ) :
     lhsTerm k r (finspan {3, 3 * k + 1}).gaps (reindex k r n) =
       lhsTermInner k r (finspan {3, 3 * k + 1}).gaps (reindex k r n) :=
-  if_pos <| reindex_satisfies r n
+  ite_eq_left <| reindex_satisfies r n
 
 /-- The per-variable bound for the 2k free variables.
 - First `k` (index `j`): bounded by `r (k - (j + 1))`
@@ -153,8 +153,8 @@ def lhsSupport (k : ℕ) (r : Fin k → ℕ) : Finset ((finspan {3, 3 * k + 1}).
   simp_rw [lhsSupport, mem_piFinset, (toGaps_bijective k).surjective.forall,
     ofGaps_toGaps, (change k).surjective.forall, Equiv.symm_apply_apply]
   refine forall_congr' ?_
-  simp_rw [Sum.forall, Sum.elim_inl, Sum.elim_inr, dif_pos (val_change_inl_lt_two_mul _),
-    mem_range_succ_iff, change_inl, dif_neg (not_lt_of_ge <| two_mul_le_val_change_inr _),
+  simp_rw [Sum.forall, Sum.elim_inl, Sum.elim_inr, dite_eq_left (val_change_inl_lt_two_mul _),
+    mem_range_succ_iff, change_inl, dite_eq_right (not_lt_of_ge <| two_mul_le_val_change_inr _),
     three_mul_sub_val_change_inr_add_one, mem_singleton]
   solve_by_elim
 
@@ -184,7 +184,7 @@ theorem support_lhsTerm (k : ℕ) (r : Fin k → ℕ) :
     · rfl
     · simp [e, val_toGaps_apply, hi2]
     · simp [← hn.1, e, show 6 * k - (3 * (k - 1) + 1) = 3 * k + 2 by omega]
-  · rw [← hn.1, val_toGaps_apply, if_neg (by linarith)]
+  · rw [← hn.1, val_toGaps_apply, ite_eq_right (by linarith)]
     simp; congr; omega
 
 theorem map_reindexEmbedding_lhsSupport'_eq_lhsSupport (k : ℕ) (r : Fin k → ℕ) :

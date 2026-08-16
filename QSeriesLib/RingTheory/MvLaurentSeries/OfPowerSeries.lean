@@ -45,7 +45,7 @@ theorem coeff_ofPowerSeries (f : MvPowerSeries σ R) (n : σ →₀ ℤ) :
 
 theorem coeff_ofPowerSeries_natInt (f : MvPowerSeries σ R) (n : σ →₀ ℕ) :
     (ofPowerSeries f).coeff (.of <| n.natInt _) = f n :=
-  .trans (if_pos fun i ↦ by simp) <| congr_arg _ <| Finsupp.ext fun i ↦ by simp
+  .trans (ite_eq_left fun i ↦ by simp) <| congr_arg _ <| Finsupp.ext fun i ↦ by simp
 
 theorem ofPowerSeries_injective : Function.Injective (ofPowerSeries (σ := σ) (R := R)) :=
   fun f g hfg ↦ funext fun n ↦ by
