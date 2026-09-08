@@ -15,19 +15,15 @@ paper derives from it — which also uses the paper's own multiplicativity resul
 therefore a stronger hypothesis than the literature supplies.
 
 Mathlib has the symmetric *polynomials* `MvPolynomial.psum`, `hsymm`, `esymm` in a fixed
-variable set, but not the ring `Λ` of symmetric functions itself, and no plethysm. This
-file supplies `Λ` presented on power-sum generators, plethystic substitution by a scalar
-multiple of the alphabet, and the complete homogeneous functions via Newton's identity.
+variable set, but not the ring `Λ` of symmetric functions itself, and no plethysm at all.
 
 Supplied here: `Λ` on power-sum generators, plethysm by a scalar multiple of the alphabet
 and by `X + M/z`, the complete homogeneous and elementary functions via Newton's
-identities, `ω`, the axis generators `U_k`, the operators `D_k`, and the slope operators
-`Q_{m,n}` via the `Split` recursion. Parking functions with `dinv`, `tdinv`, `area` and
-`ides` are in `HJODraft.ParkingFunctions`.
+identities, `ω`, sign extraction `ε`, the axis generators `U_k`, the operators `D_k`, the
+slope operators `Q_{m,n}` via the `Split` recursion, the creation operators `C_α`, and
+`IsSlopeHom`, which says what it means to be `Θ_{a,b}` without constructing one.
 
-Still needed before (3.7) is statable: `Θ_{a,b}` as the algebra map sending `U_k` to
-`Q_{ak,bk}`, which rests on `U_1, U_2, …` freely generating `Λ`; and the fundamental
-quasisymmetric functions `F_{n,S}`.
+The identity itself is in `Combinatorics.Enumerative.RationalShuffle`.
 -/
 
 @[expose] public section
@@ -67,7 +63,7 @@ noncomputable def scaleAlphabet (c : K) : Lambda K →ₐ[K] Lambda K :=
 theorem scaleAlphabet_comp (c d : K) :
     (scaleAlphabet c).comp (scaleAlphabet d) = scaleAlphabet (c * d) := by
   refine MvPolynomial.algHom_ext fun i => ?_
-  simp [scaleAlphabet, mul_pow, mul_comm, mul_assoc, mul_left_comm]
+  simp [scaleAlphabet, mul_pow, mul_comm, mul_assoc]
 
 section Rat
 
@@ -147,6 +143,7 @@ eq. (2.11), written with `c` for `qu`. The slope homomorphism is the algebra map
 noncomputable def axisGen (c : F) (k : ℕ) : Lambda F :=
   MvPolynomial.C (c / (c - 1)) * scaleAlphabet ((1 - c) / c) (h k)
 
+omit [CharZero F] in
 /-- `U_0 = qu/(qu-1)`, a scalar. -/
 @[simp] theorem axisGen_zero (c : F) :
     axisGen c 0 = MvPolynomial.C (c / (c - 1)) := by
@@ -199,10 +196,6 @@ noncomputable def Dop (q u : K) (k : ℕ) (f : Lambda K) : Lambda K :=
 /-- `D_k` kills the zero input. -/
 @[simp] theorem Dop_zero_input (q u : K) (k : ℕ) : Dop q u k 0 = 0 := by
   simp [Dop]
-
-/-- BGLX's base case of the slope-operator recursion is `Q_{1,n} = D_n`; recording it as a
-definition keeps the recursion's start honest about what it rests on. -/
-noncomputable def Qop_one (q u : K) (n : ℕ) : Lambda K → Lambda K := Dop q u n
 
 end Dop
 
@@ -298,6 +291,7 @@ noncomputable def plethCreate (q : F) : Lambda F →ₐ[F] LaurentPolynomial (La
       LaurentPolynomial.C (MvPolynomial.C (1 - (q⁻¹) ^ (i + 1))) *
         LaurentPolynomial.T (-(i + 1 : ℤ))
 
+omit [Algebra ℚ F] in
 theorem plethCreate_psum (q : F) (k : ℕ) :
     plethCreate q (psum F k) =
       LaurentPolynomial.C (psum F k) -

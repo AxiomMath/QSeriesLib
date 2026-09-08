@@ -12,7 +12,8 @@ public import Mathlib.Order.Interval.Finset.Nat
 is stronger than the literature supplies. This file builds the statement that is not.
 
 The paper uses (3.7) only through its image under sign extraction `ε`, and that passage
-rests on `ω(s_λ) = s_{λ'}` with `s_μ[1] = 0` off one row — Macdonald, Chapter I, i.e.
+rests on `ω` carrying a Schur function to its conjugate, together with the vanishing of a
+Schur function at the one-letter alphabet off a single row — Macdonald, Chapter I, i.e.
 literature. So the `ε`-image concedes nothing of the paper's own, which is the point of
 stating it.
 
@@ -87,6 +88,8 @@ def HasReturns (α : List ℕ) (y : Heights a b N) : Bool :=
 
 section Statement
 
+open SymmetricFunction
+
 variable {F : Type*} [Field F] [CharZero F] [Algebra ℚ F]
 
 /-- **BGLX (3.7) after sign extraction.** For every slope homomorphism `Θ` at `(a, b)` and
@@ -97,13 +100,13 @@ every composition `α` of `N`,
 summed over the below-diagonal paths in the `aN × bN` rectangle whose diagonal returns
 follow `α`.
 
-`Θ` is quantified over rather than constructed, so this assumes nothing about `U_1, U_2, …`
-freely generating `Λ`. The `ε`-image is used because that is the form the argument consumes,
-and the passage from (3.7) to it is Macdonald's — literature, not the paper's own. -/
+`Θ` is quantified over rather than constructed, so this assumes nothing about the `U_k`
+freely generating `Λ`. The `ε`-image is used because that is the form the argument
+consumes, and the passage from (3.7) to it is Macdonald's — literature. -/
 def ShuffleEpsilon (a b : ℕ) (q u : F) : Prop :=
-  ∀ (Θ : SymmetricFunction.Lambda F →ₐ[F] Module.End F (SymmetricFunction.Lambda F)), SymmetricFunction.IsSlopeHom a b q u Θ →
+  ∀ (Θ : Lambda F →ₐ[F] Module.End F (Lambda F)), IsSlopeHom a b q u Θ →
     ∀ α : List ℕ, (∀ r ∈ α, 0 < r) →
-      (-1 : F) ^ (α.sum * (b + 1)) * SymmetricFunction.epsilon (Θ (SymmetricFunction.CopComp q α 1) 1) =
+      (-1 : F) ^ (α.sum * (b + 1)) * epsilon (Θ (CopComp q α 1) 1) =
         ∑ y ∈ (univ : Finset (Heights a b α.sum)).filter
             (fun y => IsPath y && HasReturns α y),
           q ^ hookCount y * u ^ pathArea y
