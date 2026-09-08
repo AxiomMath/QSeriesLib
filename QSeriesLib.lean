@@ -28,6 +28,7 @@ public import QSeriesLib.Analysis.Normed.Group.Ultra
 public import QSeriesLib.Analysis.Normed.Ring.Basic
 public import QSeriesLib.Analysis.Seminorm
 public import QSeriesLib.Combinatorics.Enumerative.Pentagonal
+public import QSeriesLib.Combinatorics.Enumerative.RationalShuffle
 public import QSeriesLib.Counterexamples.NotStrong
 public import QSeriesLib.Counterexamples.TopologicallyNilpotent
 public import QSeriesLib.Data.Fin.Tuple.Basic
@@ -141,6 +142,7 @@ public import QSeriesLib.RingTheory.PowerSeries.PiTopology
 public import QSeriesLib.RingTheory.PowerSeries.Semiring
 public import QSeriesLib.RingTheory.PowerSeries.Trunc
 public import QSeriesLib.RingTheory.PowerSeries.TruncPoly
+public import QSeriesLib.RingTheory.SymmetricFunction.Basic
 public import QSeriesLib.Tactic.Attr.Register
 public import QSeriesLib.Tactic.CongrApply
 public import QSeriesLib.Tactic.OfClass
